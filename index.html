@@ -130,7 +130,7 @@
 
   <p>welcome to my website</p>
   <div class="gap"></div>
-  <p>type '<button class="link" data-run="help">help</button>' to get started</p>
+  <p>type '<button class="link" data-run="menu">menu</button>' to get started</p>
 
   <div id="log" aria-live="polite"></div>
 
@@ -146,7 +146,7 @@
     <button data-run="about">about</button>
     <button data-run="contact">contact</button>
     <button data-run="links">links</button>
-    <button data-run="help">help</button>
+    <button data-run="menu">menu</button>
     <button data-run="clear">clear</button>
   </nav>
 </main>
@@ -159,7 +159,7 @@
   let hIdx = 0;
 
   const commands = {
-    help: () => `
+    menu: () => `
       <p class="strong">Available commands:</p>
       <div class="gap"></div>
       <div class="block">
@@ -168,7 +168,7 @@
           ["contact", "get in touch"],
           ["links", "where to find my work"],
           ["clear", "clear the screen"],
-          ["help", "list all commands"]
+          ["menu", "list all commands"]
         ].map(([c, d]) => `<div class="row"><button class="link" data-run="${c}">${c}</button><span>${d}</span></div>`).join("")}
       </div>
       <div class="gap"></div>
@@ -186,7 +186,8 @@
       <div class="row"><span class="muted">company</span><a href="https://www.tilaye.net" target="_blank" rel="noopener">tilaye.net</a></div>`
   };
   commands.whoami = commands.about;
-  commands.ls = commands.help;
+  commands.ls = commands.menu;
+  commands.help = commands.menu;
 
   function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
@@ -208,7 +209,7 @@
     out.className = "out block";
     out.innerHTML = commands[cmd]
       ? commands[cmd]()
-      : `<p>command not found: ${esc(cmd)}. type '<button class="link" data-run="help">help</button>' to see what you can do.</p>`;
+      : `<p>command not found: ${esc(cmd)}. type '<button class="link" data-run="menu">menu</button>' to see what you can do.</p>`;
     e.appendChild(out);
     requestAnimationFrame(() => document.getElementById("promptLine").scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }
