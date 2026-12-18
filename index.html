@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gelila Solomon Portfolio</title>
+<meta name="robots" content="noindex">
+<title>Gelila Solomon, MD</title>
+<meta name="description" content="Physician and founder, now an MBA candidate at Stanford GSB.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Layout idea: a ledger. Section labels sit in a narrow left column, entries read down the right. */
   :root {
     --paper: #F2F4EF;
     --surface: #FBFCF9;
@@ -17,13 +18,12 @@
     --line: #D3DAD0;
     --accent: #0E6B4E;
     --accent-soft: #DCEBE3;
-    --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-    --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --warm: #9A5B12;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root {
       --paper: #0F1613;
       --surface: #161F1B;
       --ink: #E7EDE8;
@@ -31,393 +31,228 @@
       --line: #28342E;
       --accent: #63CBA1;
       --accent-soft: #1B3229;
+      --warm: #E3B062;
       color-scheme: dark;
     }
   }
-  :root[data-theme="dark"] {
-    --paper: #0F1613;
-    --surface: #161F1B;
-    --ink: #E7EDE8;
-    --muted: #9AA9A0;
-    --line: #28342E;
-    --accent: #63CBA1;
-    --accent-soft: #1B3229;
-    color-scheme: dark;
-  }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html, body { margin: 0; min-height: 100%; }
   body {
-    margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.6;
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
+  .term {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    cursor: text;
+  }
+  pre.banner {
+    margin: 0 0 28px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: clamp(5px, 0.98vw, 10.5px);
+    line-height: 1.1;
+    white-space: pre;
+    overflow: hidden;
+  }
+  pre.banner.narrow { display: none; font-size: clamp(5px, 2.1vw, 10px); }
+  @media (max-width: 640px) {
+    pre.banner.wide { display: none; }
+    pre.banner.narrow { display: block; }
+    body { font-size: 14px; }
+    .term { padding-top: 32px; }
+  }
+  p, .out { margin: 0; }
+  .gap { height: 1.1em; }
+  .muted { color: var(--muted); }
+  .cmd { color: var(--accent); }
+  .warm { color: var(--warm); }
+  .strong { font-weight: 600; }
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  p { margin: 0; }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  /* Header */
-  header.top { padding: 56px 0 28px; }
-  h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; }
-  .lede { max-width: 62ch; margin-top: 20px; font-size: 1.15rem; line-height: 1.55; }
-  .contact {
-    display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px;
-    font-family: var(--font-mono); font-size: 0.86rem;
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  button.link {
+    font: inherit; color: var(--accent); background: none; border: 0; padding: 0;
+    cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
   }
-  .contact span { color: var(--muted); }
-
-  /* Summary strip */
-  .glance {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
-    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
-    margin-top: 36px; overflow: hidden;
+  .block { padding-left: 2ch; }
+  .row { display: grid; grid-template-columns: 14ch 1fr; gap: 0 1ch; }
+  @media (max-width: 420px) { .row { grid-template-columns: 11ch 1fr; } }
+  .entry { margin-top: 18px; }
+  .prompt { color: var(--accent); font-weight: 500; white-space: nowrap; }
+  .line { display: flex; align-items: baseline; gap: 1ch; }
+  .input-wrap { position: relative; flex: 1; min-width: 0; }
+  #cli {
+    width: 100%; font: inherit; color: var(--ink); background: transparent;
+    border: 0; outline: none; padding: 0; caret-color: var(--accent);
   }
-  .glance a {
-    display: flex; flex-direction: column; gap: 6px; padding: 18px 20px;
-    color: var(--ink); text-decoration: none; border-left: 1px solid var(--line);
+  .shortcuts {
+    margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px;
+    border-top: 1px dashed var(--line); padding-top: 18px;
   }
-  .glance a:first-child { border-left: 0; }
-  .glance a:hover { background: var(--accent-soft); }
-  .glance .k { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-  .glance .v { font-size: 0.98rem; line-height: 1.45; }
-
-  /* Section nav */
-  nav.sections {
-    position: sticky; top: 0; z-index: 5;
-    background: var(--paper); border-bottom: 1px solid var(--line); margin-top: 36px;
+  .shortcuts button {
+    font: inherit; font-size: .9em; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; cursor: pointer;
   }
-  nav.sections .wrap { display: flex; gap: 4px 22px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
-  nav.sections a { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); text-decoration: none; }
-  nav.sections a:hover { color: var(--accent); }
-
-  /* Ledger sections */
-  section.row {
-    display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px 40px;
-    padding: 44px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 56px;
-  }
-  section.row > h2 {
-    font-size: 1.02rem; font-weight: 700; color: var(--accent);
-    position: sticky; top: 64px; align-self: start; line-height: 1.3;
-  }
-  .body { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
-
-  .entry { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; }
-  .entry .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-  .entry h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
-  .entry h3.small { font-size: 1.15rem; }
-  .chip {
-    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em;
-    padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
-    white-space: nowrap;
-  }
-  .meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
-
-  dl.facts { margin: 4px 0 0; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 10px 18px; }
-  dl.facts dt { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-  dl.facts dd { margin: 0; }
-
-  ul.plain { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  ul.plain li { padding-left: 16px; position: relative; }
-  ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-  /* Timeline */
-  .timeline { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 20px; max-width: 760px; }
-  .timeline .when, .timeline .what { padding: 14px 0; border-top: 1px solid var(--line); }
-  .timeline .when:first-child, .timeline .when:first-child + .what { border-top: 0; padding-top: 0; }
-  .timeline .when { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 17px; }
-  .timeline .when:first-child { padding-top: 3px; }
-  .timeline .role { font-weight: 600; }
-  .timeline .org { color: var(--muted); }
-  .timeline .note { display: block; margin-top: 2px; font-size: 0.95rem; }
-
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; max-width: 820px; }
-  .cols h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
-
-  footer { padding: 28px 0 56px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
-
-  @media (max-width: 760px) {
-    body { font-size: 16px; }
-    header.top { padding-top: 36px; }
-    .glance { grid-template-columns: 1fr; }
-    .glance a { border-left: 0; border-top: 1px solid var(--line); }
-    .glance a:first-child { border-top: 0; }
-    section.row { grid-template-columns: 1fr; padding: 32px 0; }
-    section.row > h2 { position: static; }
-    dl.facts { grid-template-columns: 1fr; gap: 2px 0; }
-    dl.facts dd { margin-bottom: 10px; }
-    .timeline { grid-template-columns: 1fr; }
-    .timeline .when { border-top: 1px solid var(--line); padding: 14px 0 0; }
-    .timeline .what { border-top: 0; padding: 2px 0 14px; }
-    .timeline .when:first-child + .what { padding-top: 2px; }
-    .cols { grid-template-columns: 1fr; }
-  }
+  .shortcuts button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .typing::after { content: "\2588"; color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 1px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .typing::after { animation: none; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
 <body>
+<main class="term" id="term">
+  <h1 class="sr">Gelila Solomon, MD</h1>
+  <pre class="banner wide" aria-hidden="true"> ██████╗ ███████╗██╗     ██╗██╗      █████╗     ███████╗ ██████╗ ██╗      ██████╗ ███╗   ███╗ ██████╗ ███╗   ██╗
+██╔════╝ ██╔════╝██║     ██║██║     ██╔══██╗    ██╔════╝██╔═══██╗██║     ██╔═══██╗████╗ ████║██╔═══██╗████╗  ██║
+██║  ███╗█████╗  ██║     ██║██║     ███████║    ███████╗██║   ██║██║     ██║   ██║██╔████╔██║██║   ██║██╔██╗ ██║
+██║   ██║██╔══╝  ██║     ██║██║     ██╔══██║    ╚════██║██║   ██║██║     ██║   ██║██║╚██╔╝██║██║   ██║██║╚██╗██║
+╚██████╔╝███████╗███████╗██║███████╗██║  ██║    ███████║╚██████╔╝███████╗╚██████╔╝██║ ╚═╝ ██║╚██████╔╝██║ ╚████║
+ ╚═════╝ ╚══════╝╚══════╝╚═╝╚══════╝╚═╝  ╚═╝    ╚══════╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝</pre>
+  <pre class="banner narrow" aria-hidden="true"> ██████╗ ███████╗██╗     ██╗██╗      █████╗
+██╔════╝ ██╔════╝██║     ██║██║     ██╔══██╗
+██║  ███╗█████╗  ██║     ██║██║     ███████║
+██║   ██║██╔══╝  ██║     ██║██║     ██╔══██║
+╚██████╔╝███████╗███████╗██║███████╗██║  ██║
+ ╚═════╝ ╚══════╝╚══════╝╚═╝╚══════╝╚═╝  ╚═╝
+███████╗ ██████╗ ██╗      ██████╗ ███╗   ███╗ ██████╗ ███╗   ██╗
+██╔════╝██╔═══██╗██║     ██╔═══██╗████╗ ████║██╔═══██╗████╗  ██║
+███████╗██║   ██║██║     ██║   ██║██╔████╔██║██║   ██║██╔██╗ ██║
+╚════██║██║   ██║██║     ██║   ██║██║╚██╔╝██║██║   ██║██║╚██╗██║
+███████║╚██████╔╝███████╗╚██████╔╝██║ ╚═╝ ██║╚██████╔╝██║ ╚████║
+╚══════╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝</pre>
 
-<header class="top">
-  <div class="wrap">
-    <h1>Gelila Solomon, MD</h1>
-    <p class="lede">I am a physician and founder, now an MBA candidate at Stanford GSB.</p>
-    <div class="contact">
-      <a href="mailto:gbs27@stanford.edu">gbs27@stanford.edu</a>
-      <a href="https://www.linkedin.com/in/gelila-b-solomon-md-mph/">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=ANW5OsMAAAAJ&hl=en">Google Scholar</a>
-      <a href="https://www.tilaye.net">tilaye.net</a>
-      <span>Stanford, California</span>
-    </div>
+  <p>welcome to my website</p>
+  <div class="gap"></div>
+  <p>type '<button class="link" data-run="help">help</button>' to get started</p>
 
-    <div class="glance">
-      <a href="#advocato">
-        <span class="k">Building now</span>
-        <span class="v">Advocato, an idea in development.</span>
-      </a>
-      <a href="#built">
-        <span class="k">Built</span>
-        <span class="v">Tilaye, the company I founded to connect businesses with community healthcare projects.</span>
-      </a>
-      <a href="#agents">
-        <span class="k">Working with AI</span>
-        <span class="v">A simulated clinic run by agents, a dashboard for a nonprofit, and the agent skills I use every week.</span>
-      </a>
-    </div>
+  <div id="log" aria-live="polite"></div>
+
+  <div class="entry line" id="promptLine">
+    <span class="prompt">gelila@stanford:~$</span>
+    <span class="input-wrap">
+      <label for="cli" class="sr">Type a command</label>
+      <input id="cli" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    </span>
   </div>
-</header>
 
-<nav class="sections" aria-label="Sections">
-  <div class="wrap">
-    <a href="#advocato">Building now</a>
-    <a href="#built">Built</a>
-    <a href="#agents">Working with AI</a>
-    <a href="#experience">Experience</a>
-    <a href="#research">Research and writing</a>
-    <a href="#recognition">Recognition</a>
-    <a href="#education">Education</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-  <section class="row" id="advocato">
-    <h2>Building now</h2>
-    <div class="body">
-      <article class="entry">
-        <div class="head">
-          <h3>Advocato</h3>
-          <span class="chip">Idea in development</span>
-        </div>
-        <p>A shopping agent that takes the buyer's side.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="row" id="built">
-    <h2>Built</h2>
-    <div class="body">
-      <article class="entry">
-        <div class="head">
-          <h3>Tilaye</h3>
-          <span class="chip">Founder, 2022 to present</span>
-        </div>
-        <p class="meta"><a href="https://www.tilaye.net">tilaye.net</a></p>
-        <p>Tilaye connects companies that invest in social good with community healthcare projects that need a sponsor. It then runs each project and measures the result.</p>
-        <dl class="facts">
-          <dt>How it works</dt>
-          <dd>
-            <ul class="plain">
-              <li><strong>Match.</strong> A company's social investment is paired with one specific project in a community it works beside.</li>
-              <li><strong>Deliver.</strong> Tilaye manages the project from scoping to handover.</li>
-              <li><strong>Measure.</strong> Six sustainability metrics, built with outside experts, report what the project changed.</li>
-              <li><strong>Share.</strong> The verified result becomes material the company can use with its own customers.</li>
-            </ul>
-          </dd>
-          <dt>Track record</dt>
-          <dd>
-            <ul class="plain">
-              <li>More than 10 clients, 8 of them multinational, starting with Ethiopian coffee exporters and international trade houses.</li>
-              <li>A team of 12 across project management, measurement and client work.</li>
-              <li>Clients saw 10 to 15% sales growth on campaigns that carried Tilaye's impact reporting.</li>
-              <li>The measurement framework cut project time in half.</li>
-            </ul>
-          </dd>
-          <dt>Why coffee first</dt>
-          <dd>Social good was already part of how the coffee industry presented itself, so exporters had a reason to show investment they could prove.</dd>
-          <dt>What is next</dt>
-          <dd>A marketplace where shoppers find responsible producers directly. Tilaye has run market validation and a readiness assessment with local producers to prepare for it.</dd>
-        </dl>
-      </article>
-
-      <article class="entry">
-        <div class="head">
-          <h3 class="small">Yetena Weg Research and Quality Improvement Fellowship</h3>
-          <span class="chip">Project lead, 2022 to 2024</span>
-        </div>
-        <p>Yetena Weg is a volunteer network of Ethiopian health professionals. I proposed and ran its first research fellowship with Roha Medical Foundation: raised corporate funding, managed the budget, and led a team of 12. More than 50 submissions went through review by researchers around the world, and eight fellows received awards. The project also launched the first Ethiopian web platform for research discussion. Addis Ababa University College of Health Sciences recognized the work in 2023.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="row" id="agents">
-    <h2>Working with AI</h2>
-    <div class="body">
-
-      <article class="entry">
-          <div class="head">
-            <h3 class="small">A simulated clinic for agent teams</h3>
-            <span class="chip">Experiment, 2026</span>
-          </div>
-          <p>A test bed I built to study how AI agents pass clinical work to one another. Triage, treatment and chart review each belong to a separate agent. The patients are agents too, scripted from cases I wrote as a physician. I use it to learn which errors a second agent catches and which travel through the whole team.</p>
-        </article>
-
-      <article class="entry">
-          <div class="head">
-            <h3 class="small">Tools I build with agents</h3>
-            <span class="chip">Ongoing</span>
-          </div>
-          <ul class="plain">
-            <li><a href="https://github.com/gbs27-debug/ed-dashboard">ED Command Center</a>. A dashboard for the executive director of a nonprofit whose board I serve on, built with Claude Code from a written blueprint. It covers the fundraising pipeline, grants with their application and reporting deadlines, contacts, gifts and tasks. Figures such as cash runway and the weighted forecast are calculated live from the records, and a set of rules produces the list of what needs attention. Written in TypeScript, with a database schema ready for shared use.</li>
-            <li>Networking CRM skills. Three agent skills keep my Airtable CRM current: one logs a conversation from my notes, one updates a person, and one researches a company.</li>
-            <li>A decision skill for work threads. It lays out the trade off, the options and a recommended position before I reply.</li>
-            <li>A slide pipeline that builds decks in code and checks the rendered pages before delivery.</li>
-            <li>A two phase coding workflow that uses spec documents to manage the context window.</li>
-          </ul>
-        </article>
-
-      <article class="entry">
-        <div class="head">
-          <h3 class="small">CS 224V at Stanford</h3>
-          <span class="chip">Fall 2026</span>
-        </div>
-        <ul class="plain">
-          <li>Rare disease diagnosis with a retrieval system and a research agent.</li>
-          <li>A ReAct agent built with LangChain and Gemini.</li>
-          <li>Team final project, in progress: a research agent for colorectal cancer screening questions over SEER data, with SQL tools, an evidence ledger and a verifier.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="head">
-          <h3 class="small">Treatment.com AI</h3>
-          <span class="chip">Clinical Advisor, 2021 to 2022</span>
-        </div>
-        <p>Helped build an AI diagnostic app for common illnesses that reached 95% accuracy, and designed its training library of more than 2,000 clinical cases.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="row" id="experience">
-    <h2>Experience</h2>
-    <div class="body">
-      <div class="timeline">
-        <div class="when">2026 to present</div>
-        <div class="what"><span class="role">Operations and strategy</span> <span class="org">· Paxos Health</span></div>
-
-        <div class="when">Summer 2026</div>
-        <div class="what"><span class="role">Summer Associate</span> <span class="org">· McKinsey &amp; Company, San Francisco</span></div>
-
-        <div class="when">Summer 2026</div>
-        <div class="what"><span class="role">Agent evaluation</span> <span class="org">· Kinetic Systems</span>
-          <span class="note">Agentic systems for long horizon clinical tasks.</span></div>
-
-        <div class="when">2026</div>
-        <div class="what"><span class="role">GTM Strategist</span> <span class="org">· Continuum Health</span>
-          <span class="note">Commercialization strategy and operating model for a Stanford Medicine spinout in continuous glucose monitoring care.</span></div>
-
-        <div class="when">2025</div>
-        <div class="what"><span class="role">Advisor</span> <span class="org">· Healthcare Shares</span>
-          <span class="note">Investment theses and diligence on more than 10 early stage health care startups. Commercialization roadmaps for 12 portfolio companies.</span></div>
-
-        <div class="when">2023</div>
-        <div class="what"><span class="role">Strategy Consultant</span> <span class="org">· Merck</span>
-          <span class="note">Analyzed 7 years of clinical trial data to find bottlenecks in the trial pathway and presented recommendations to senior medical leadership.</span></div>
-
-        <div class="when">2021 to 2025</div>
-        <div class="what"><span class="role">Clinical Research Manager</span> <span class="org">· A.J. Drexel Autism Institute</span>
-          <span class="note">Managed a multimillion dollar NIH funded study on early autism detection. Analyzed five years of eye tracking data from more than 200 participants and built the database its clinicians used.</span></div>
-
-        <div class="when">2022</div>
-        <div class="what"><span class="role">Policy Associate</span> <span class="org">· Big Cities Health Coalition</span>
-          <span class="note">Evaluated workplans from 33 jurisdictions for a $1B CDC health equity grant and wrote the strategic brief presented to health department directors.</span></div>
-
-        <div class="when">2019 to 2021</div>
-        <div class="what"><span class="role">Physician</span> <span class="org">· Primary care, Ethiopia, US</span>
-          <span class="note">Primary care at a rural hospital serving 2 million people, then daily management of dialysis and chemotherapy patients in Addis Ababa. In the US, clinical research on early autism detection and lung cancer screening.</span></div>
-      </div>
-
-      <div class="entry">
-        <h3 class="small">Board</h3>
-        <ul class="plain">
-          <li>Board of Directors, The Chain Collaborative (2025 to present). The nonprofit runs a community led development incubator in coffee growing regions of Africa and Latin America. I advise on fundraising, mentorship for the incubators, and sustainability training.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="row" id="research">
-    <h2>Research and writing</h2>
-    <div class="body">
-      <div class="entry">
-        <p>Seven peer reviewed papers. The full list is on <a href="https://scholar.google.com/citations?user=ANW5OsMAAAAJ&hl=en">Google Scholar</a>.</p>
-        <ul class="plain">
-          <li><a href="https://www.clinicalimaging.org/article/S0899-7071(23)00068-2/abstract">Lung cancer screening recommendations on US websites after the 2021 USPSTF update</a>. Clinical Imaging, 2023. Written with physicians at the Hospital of the University of Pennsylvania.</li>
-          <li><a href="https://journals.sagepub.com/doi/10.1177/0272684X221094151">Adherence to antiretroviral medication among people living with HIV in central Ethiopia during COVID</a>. Community Health Equity Research and Policy, 2022.</li>
-          <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0249222">Medication adherence among diabetic and hypertensive patients in Ethiopian public health facilities during COVID</a>. PLOS One, 2021.</li>
-          <li>Policy briefs on opioid use disorder, child nutrition and maternal health.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <h3 class="small">Independent research at Stanford</h3>
-        <ul class="plain">
-          <li>RUSH (Replatforming US Healthcare), an independent study advised by Kevin Schulman, with a focus on primary care and healthcare financing structures.</li>
-          <li>Research thesis on healthcare AI and cost structure, Stanford GSB Research Driven Innovation program.</li>
-          <li>A primer on building platform companies in Ethiopia and Sub Saharan Africa, examining founder type, vertical integration and capital structure for agricultural commerce (2026).</li>
-          <li>The Missing Movement, an independent study at Stanford GSB on why sustainable commerce has been led by corporations and what it would take for consumers to lead it.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="row" id="recognition">
-    <h2>Recognition</h2>
-    <div class="body">
-      <div class="entry">
-        <ul class="plain">
-          <li>Chevening Scholarship, awarded 2021. UK government scholarship with a selection rate near 3%.</li>
-          <li>Delta Omega Honorary Society in Public Health.</li>
-          <li>American Public Health Association student poster award, 2023. One of 29 selected that year.</li>
-          <li>American College of Physicians poster presentation award.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="row" id="education">
-    <h2>Education</h2>
-    <div class="body">
-      <div class="entry">
-        <ul class="plain">
-          <li><strong>MBA</strong> · Stanford Graduate School of Business</li>
-          <li><strong>MPH, Health Policy and Health Economics</strong> · Drexel University Dornsife School of Public Health</li>
-          <li><strong>MD</strong> · Addis Ababa University School of Medicine</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
+  <nav class="shortcuts" aria-label="Commands">
+    <button data-run="about">about</button>
+    <button data-run="contact">contact</button>
+    <button data-run="links">links</button>
+    <button data-run="help">help</button>
+    <button data-run="clear">clear</button>
+  </nav>
 </main>
 
-<footer>
-  <div class="wrap">Gelila Solomon · gbs27@stanford.edu · Updated December 2026</div>
-</footer>
+<script>
+(function () {
+  const log = document.getElementById("log");
+  const cli = document.getElementById("cli");
+  const history = [];
+  let hIdx = 0;
 
+  const commands = {
+    help: () => `
+      <p class="strong">Available commands:</p>
+      <div class="gap"></div>
+      <div class="block">
+        ${[
+          ["about", "who I am"],
+          ["contact", "get in touch"],
+          ["links", "where to find my work"],
+          ["clear", "clear the screen"],
+          ["help", "list all commands"]
+        ].map(([c, d]) => `<div class="row"><button class="link" data-run="${c}">${c}</button><span>${d}</span></div>`).join("")}
+      </div>
+      <div class="gap"></div>
+      <p class="block"><span class="warm">Tip:</span> type a command, or tap one below.</p>`,
+    about: () => `
+      <p class="strong">Gelila Solomon, MD</p>
+      <p>I am a physician and founder, now an MBA candidate at Stanford GSB.</p>
+      <p class="muted">Stanford, California</p>`,
+    contact: () => `
+      <div class="row"><span class="muted">email</span><a href="mailto:gbs27@stanford.edu">gbs27@stanford.edu</a></div>
+      <div class="row"><span class="muted">based in</span><span>Stanford, California</span></div>`,
+    links: () => `
+      <div class="row"><span class="muted">linkedin</span><a href="https://www.linkedin.com/in/gelila-b-solomon-md-mph/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="row"><span class="muted">research</span><a href="https://scholar.google.com/citations?user=ANW5OsMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
+      <div class="row"><span class="muted">company</span><a href="https://www.tilaye.net" target="_blank" rel="noopener">tilaye.net</a></div>`
+  };
+  commands.whoami = commands.about;
+  commands.ls = commands.help;
+
+  function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  function echo(cmd) {
+    const e = document.createElement("div");
+    e.className = "entry";
+    e.innerHTML = `<div class="line"><span class="prompt">gelila@stanford:~$</span><span>${esc(cmd)}</span></div>`;
+    log.appendChild(e);
+    return e;
+  }
+
+  function run(raw) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) { echo(""); return; }
+    history.push(cmd); hIdx = history.length;
+    if (cmd === "clear") { log.innerHTML = ""; return; }
+    const e = echo(raw.trim());
+    const out = document.createElement("div");
+    out.className = "out block";
+    out.innerHTML = commands[cmd]
+      ? commands[cmd]()
+      : `<p>command not found: ${esc(cmd)}. type '<button class="link" data-run="help">help</button>' to see what you can do.</p>`;
+    e.appendChild(out);
+    requestAnimationFrame(() => document.getElementById("promptLine").scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  }
+
+  cli.addEventListener("keydown", ev => {
+    if (ev.key === "Enter") { run(cli.value); cli.value = ""; }
+    else if (ev.key === "ArrowUp" && history.length) { hIdx = Math.max(0, hIdx - 1); cli.value = history[hIdx]; ev.preventDefault(); }
+    else if (ev.key === "ArrowDown" && history.length) { hIdx = Math.min(history.length, hIdx + 1); cli.value = history[hIdx] || ""; ev.preventDefault(); }
+  });
+
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-run]");
+    if (b) { run(b.dataset.run); cli.focus({ preventScroll: true }); return; }
+    if (ev.target.closest("a")) return;
+    if (window.getSelection().toString()) return;
+    if (ev.target.closest("#term")) cli.focus({ preventScroll: true });
+  });
+
+  // Type "about" on load so the essentials show without typing.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const word = "about";
+  if (reduce) { run(word); }
+  else {
+    cli.parentElement.classList.add("typing");
+    cli.style.width = "0";
+    let i = 0;
+    const tick = () => {
+      if (i <= word.length) {
+        cli.value = word.slice(0, i);
+        cli.style.width = (i + 0.2) + "ch";
+        i++;
+        setTimeout(tick, i === 1 ? 700 : 110);
+      } else {
+        setTimeout(() => {
+          cli.parentElement.classList.remove("typing");
+          cli.style.width = "100%";
+          run(cli.value); cli.value = "";
+          if (matchMedia("(pointer: fine)").matches) cli.focus({ preventScroll: true });
+        }, 350);
+      }
+    };
+    tick();
+  }
+})();
+</script>
 </body>
 </html>
